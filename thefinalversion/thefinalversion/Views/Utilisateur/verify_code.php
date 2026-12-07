@@ -1,0 +1,7 @@
+<?php ob_start(); $title='Vérification de sécurité'; ?>
+<section class="auth-card panel"><p class="eyebrow">SMARTSTOP · SÉCURITÉ</p><h1>Vérification de sécurité</h1><p>Si un compte correspond à cette adresse, un code a été envoyé. Le code est valable 10 minutes.</p>
+<div class="otp-email"><strong>Code envoyé par email</strong><br><?= e($_SESSION['reset_email']??'') ?></div>
+<?php require __DIR__ . '/Commun/errors.php'; ?>
+<form method="post" action="index.php?action=verify_code" data-validate="otp"><input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>"><label>Code de vérification<input class="otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></label><button class="button">Vérifier le code</button></form>
+<form class="otp-resend" method="post" action="index.php?action=verify_code" data-resend-seconds="<?= max(0,59-(time()-(int)($_SESSION['reset_request_at']??0))) ?>"><input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>"><input type="hidden" name="resend" value="1"><p>Vous n'avez pas reçu le code ?</p><strong class="otp-clock" role="status"></strong><button class="button resend-button" type="submit">Renvoyer le code</button><noscript>Le renvoi est autorisé après 59 secondes.</noscript></form><p><a href="index.php?action=login">← Retour</a></p></section>
+<?php $content=ob_get_clean(); require __DIR__ . '/Commun/layout.php'; ?>

@@ -1,0 +1,1 @@
+<script defer src="Views/Utilisateur/assets/validation.js"></script><script defer src="Views/Utilisateur/assets/admin.js"></script><script defer src="Views/Utilisateur/assets/incident-notifications.js"></script></body></html>

@@ -1,0 +1,1 @@
+(()=>{const el=document.getElementById('green-countdown');if(!el)return;const end=Date.now()+Number(el.dataset.seconds)*1000;function tick(){const s=Math.max(0,Math.floor((end-Date.now())/1000));el.textContent=s?`${Math.floor(s/86400)} j ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min ${s%60} s`:'Événement ouvert';}tick();setInterval(tick,1000);})();

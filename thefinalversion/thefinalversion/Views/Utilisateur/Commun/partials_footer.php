@@ -1,0 +1,1 @@
+<footer class="admin-footer"><span>© <?= date('Y') ?> SmartStop</span><span>Administration · Utilisateurs</span></footer>
