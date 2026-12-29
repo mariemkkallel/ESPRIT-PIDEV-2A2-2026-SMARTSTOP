@@ -1,0 +1,1 @@
+<form method="post" action="index.php?action=logout" class="inline"><input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>"><button class="logout" type="submit">↪ Déconnexion</button></form>

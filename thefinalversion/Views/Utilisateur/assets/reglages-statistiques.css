@@ -1,0 +1,140 @@
+.rs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+        gap: 12px;
+        margin: 16px 0;
+    }
+
+    .rs-card {
+        border: 1px solid #dbe7ed;
+        background: #f7fbfc;
+        border-radius: 12px;
+        padding: 15px;
+        min-width: 0;
+    }
+
+    .rs-card strong {
+        display: block;
+        font-size: 1.5rem;
+        color: #087f91;
+        margin-top: 5px;
+    }
+
+    .rs-card small {
+        display: block;
+        color: #456273;
+    }
+
+    .rs-panel {
+        background: white;
+        border: 1px solid #dbe7ed;
+        border-radius: 16px;
+        padding: 20px;
+        margin: 16px 0;
+        color: #12354a;
+    }
+
+    .rs-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px;
+    }
+
+    .rs-form label {
+        display: grid;
+        gap: 5px;
+    }
+
+    .rs-form input,.rs-form select {
+        padding: 9px;
+        border: 1px solid #c6dce2;
+        border-radius: 8px;
+        background: white;
+        max-width: 100%;
+    }
+
+    .rs-btn {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #087f91;
+        color: white!important;
+        border: 0;
+        border-radius: 8px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .rs-table {
+        overflow: auto;
+        max-height: 440px;
+    }
+
+    .rs-table table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 470px;
+    }
+
+    .rs-table th,.rs-table td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #dbe7ed;
+        white-space: normal;
+    }
+
+    .rs-table th {
+        background: #edf6f8;
+        position: sticky;
+        top: 0;
+    }
+
+    .rs-chart {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .rs-note {
+        color: #456273;
+        font-size: .9rem;
+    }
+
+    .rs-bar {
+        display: flex;
+        height: 16px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #e1eaf0;
+        margin: 10px 0;
+    }
+
+    .rs-compare {
+        display: grid;
+        grid-template-columns: minmax(100px,1fr) 2fr 60px;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+    }
+
+    .rs-track {
+        background: #e8f1f4;
+        border-radius: 5px;
+        height: 10px;
+        overflow: hidden;
+    }
+
+    .rs-track span {
+        display: block;
+        height: 100%;
+        background: #087f91;
+    }
+
+    .rs-chart text {
+        fill: #456273;
+        font-family: system-ui,sans-serif;
+    }
+
+    .rs-panel h2 {
+        margin-top: 0;
+    }

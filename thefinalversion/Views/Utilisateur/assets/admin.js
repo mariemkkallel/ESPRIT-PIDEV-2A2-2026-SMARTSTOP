@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('menu-toggle');if(b)b.addEventListener('click',()=>{const hidden=document.body.classList.toggle('sidebar-hidden');b.setAttribute('aria-expanded',String(!hidden));});});

@@ -1,0 +1,25 @@
+<?php ob_start(); $title='Accueil'; $reservationNotice=$_SESSION['reservation_notice']??''; unset($_SESSION['reservation_notice']); ?>
+<div class="urban-home">
+<?php if ($reservationNotice): ?><div class="success reservation-flash" role="status"><?= e($reservationNotice) ?></div><?php endif; ?>
+<?php require __DIR__ . '/../Publicite/observations_galerie.php'; ?>
+  <section class="urban-hero" aria-labelledby="urban-title">
+    <div class="urban-hero-photo"><img src="Views/Utilisateur/assets/smartstop-hero.jpg" alt="Concept SmartStop : abribus équipé de panneaux solaires et bus dans un environnement urbain"></div>
+    <div class="urban-hero-copy"><p class="urban-eyebrow"><span></span> SMART CITY &nbsp; / &nbsp; TUNISIE</p>
+      <h1 id="urban-title">La fraîcheur au cœur de vos <em>déplacements.</em></h1>
+      <p>Des abribus intelligents pour une attente plus agréable. SmartStop imagine une mobilité urbaine qui prend soin de vous et de votre environnement.</p>
+      <?php if ($current && in_array($current->getRole(), ['driver','security'], true)): ?><a class="button" href="index.php?action=dashboard">Mon espace →</a><?php elseif ($current && $current->getRole() === 'admin'): ?><a class="button" href="index.php?action=admin">Administration →</a><?php endif; ?>
+      <div class="urban-hero-caption">CONFORT &nbsp; · &nbsp; TECHNOLOGIE &nbsp; · &nbsp; DURABILITÉ</div>
+    </div>
+    <div class="urban-photo-label">Concept d’abribus intelligent</div>
+  </section>
+  <div class="urban-strip"><div><b>01</b><span>Confort thermique</span></div><div><b>02</b><span>Innovation connectée</span></div><div><b>03</b><span>Mobilité durable</span></div></div>
+  <section class="urban-about"><div class="urban-about-photo"><img src="Views/Utilisateur/assets/smartstop-city.jpg" alt="Illustration de voyageurs dans un abribus connecté" loading="lazy"><span>Une nouvelle vision de l’attente</span></div><div class="urban-about-copy"><p class="urban-eyebrow">À PROPOS DE SMARTSTOP</p><h2>Et si attendre le bus devenait un moment plus agréable ?</h2><p>Face aux fortes chaleurs en Tunisie, notre projet propose de repenser les abribus en associant capteurs environnementaux, rafraîchissement automatique et plateforme web.</p><p>Notre ambition : permettre aux citoyens de repérer les stations et de consulter leurs conditions thermiques, tout en facilitant le suivi des équipements.</p><div class="urban-quote">Une solution pensée pour les citoyens, au service de la ville de demain.</div></div></section>
+  <section class="urban-mission"><div class="urban-section-heading"><p class="urban-eyebrow">NOS OBJECTIFS</p><h2>Une ville qui respire mieux.</h2><p>Six engagements pour transformer l’expérience des transports publics.</p></div><div class="urban-goals">
+  <?php foreach ([['01','Confort thermique','Automatiser le rafraîchissement selon la température.','M3 8h13a3 3 0 1 0-3-3M3 12h17a2 2 0 1 1-2 2M3 16h10a3 3 0 1 1-3 3'],['02','Capteurs connectés','Mesurer la température et l’humidité.','M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v10'],['03','Mobilité intelligente','Faciliter la localisation des abribus.','M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0zM12 8v4'],['04','Énergie responsable','Prévoir une alimentation solaire complémentaire.','M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],['05','Accessibilité','Concevoir une interface inclusive et adaptée aux mobiles.','M3 8l9 3 9-3M12 11v5m0 0-5 6m5-6 5 6M14 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0'],['06','Supervision numérique','Faciliter le suivi des équipements et des données.','M3 3v18h18M7 16l5-5 4 2 5-7']] as $goal): ?>
+    <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?= e($goal[3]) ?>"/></svg><div><h3><?= e($goal[1]) ?></h3><p><?= e($goal[2]) ?></p></div><span><?= e($goal[0]) ?></span></article>
+  <?php endforeach; ?></div></section>
+  <section class="urban-journey"><div><p class="urban-eyebrow">LE PARCOURS ENVISAGÉ</p><h2>Moins de chaleur.<br>Plus de confort.</h2></div><ol><li><b>1</b><span><strong>Accéder à SmartStop</strong>Votre espace personnel sécurisé.</span></li><li><b>2</b><span><strong>Repérer un abribus</strong>Localiser une station proche.</span></li><li><b>3</b><span><strong>Préparer son trajet</strong>Consulter les conditions de confort.</span></li></ol></section>
+  <section class="urban-vision"><div><p class="urban-eyebrow">NOTRE VISION</p><h2>Un avenir plus frais,<br>une ville plus durable.</h2><p>Notre projet s’inscrit dans quatre objectifs de développement durable.</p></div><div class="urban-odd"><span><b>03</b>Santé et bien-être</span><span><b>09</b>Innovation</span><span><b>11</b>Villes durables</span><span><b>13</b>Action climatique</span></div></section>
+  <p class="urban-note">SmartStop est en développement : la gestion sécurisée des comptes est disponible ; les services IoT et de localisation sont des objectifs du projet global. Visuels conceptuels issus de la présentation du projet.</p>
+</div>
+<?php $content=ob_get_clean(); require __DIR__ . '/Commun/layout.php'; ?>

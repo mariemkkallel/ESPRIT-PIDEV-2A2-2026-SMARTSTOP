@@ -1,0 +1,1 @@
+<script defer src="Views/Utilisateur/assets/validation.js?v=5"></script><script defer src="Views/Utilisateur/assets/admin.js"></script><script defer src="Views/Utilisateur/assets/incident-notifications.js"></script><?php require __DIR__ . '/options_end.php'; ?></body></html>

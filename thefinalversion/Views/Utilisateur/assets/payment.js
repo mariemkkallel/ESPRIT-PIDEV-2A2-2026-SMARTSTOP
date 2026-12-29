@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-payment-form]').forEach(form=>{const mode=form.elements.mode;const cash=form.querySelector('[data-cash-note]');const stripe=form.querySelector('[data-stripe-note]');function sync(){if(cash)cash.hidden=mode.value!=='cash';if(stripe)stripe.hidden=mode.value!=='carte';}mode.addEventListener('change',sync);sync();});
